@@ -6,8 +6,8 @@ Banco interativo de questões de **Microbiologia — Prova II** (Medicina · UFB
 
 ## O que é
 
-Página única (`index.html`, sem dependências externas) com **255 questões** extraídas do compilado de provas
-antigas da disciplina e do resumo "Microbiologia — Prova II". Funciona offline: basta abrir o arquivo.
+Página única (`index.html`, sem dependências externas) com **270 questões** extraídas do compilado de provas
+antigas da disciplina, do resumo "Microbiologia — Prova II" e da prova de 2025.1. Funciona offline: basta abrir o arquivo.
 
 ### Assuntos
 
@@ -15,10 +15,10 @@ antigas da disciplina e do resumo "Microbiologia — Prova II". Funciona offline
 |---|---|
 | Fundamentos e virologia geral | 7 |
 | Staphylococcus | 38 |
-| Streptococcus e Enterococcus | 97 |
-| Neisseria, Haemophilus e meningites | 22 |
-| Enterobactérias (+ diagnóstico laboratorial) | 28 |
-| BGN não fermentadores | 17 |
+| Streptococcus e Enterococcus | 101 |
+| Neisseria, Haemophilus e meningites | 25 |
+| Enterobactérias (+ diagnóstico laboratorial) | 33 |
+| BGN não fermentadores | 20 |
 | Micobactérias | 21 |
 | Arbovírus | 10 |
 | HIV e retrovírus | 13 |
@@ -34,6 +34,7 @@ Fora do recorte da Prova II: hepatites, herpesvírus, influenza, tétano, sífil
 - Quizzes do AVA/UFBA: 10/07/2023, 04/11/2023, 07/11/2023 e 22/11/2023
 - Prova on-line de 20 questões (2023)
 - Prova impressa ICSG14 Microbiologia V — 05/10/2022
+- Prova ICSG14 Microbiologia V — 2025.1 (transcrita das fotos, gabaritos conferidos na folha de respostas)
 - Questões de fixação do resumo
 
 Questões repetidas entre as fontes foram unificadas, mantendo sempre a versão da prova original.
