@@ -1,1 +1,55 @@
 # microbioprova2
+
+Banco interativo de questões de **Microbiologia — Prova II** (Medicina · UFBA · ICS).
+
+🔗 **Site:** https://viplas.github.io/microbioprova2/
+
+## O que é
+
+Página única (`index.html`, sem dependências externas) com **255 questões** extraídas do compilado de provas
+antigas da disciplina e do resumo "Microbiologia — Prova II". Funciona offline: basta abrir o arquivo.
+
+### Assuntos
+
+| Assunto | Questões |
+|---|---|
+| Fundamentos e virologia geral | 7 |
+| Staphylococcus | 38 |
+| Streptococcus e Enterococcus | 97 |
+| Neisseria, Haemophilus e meningites | 22 |
+| Enterobactérias (+ diagnóstico laboratorial) | 28 |
+| BGN não fermentadores | 17 |
+| Micobactérias | 21 |
+| Arbovírus | 10 |
+| HIV e retrovírus | 13 |
+| Controle de microrganismos | 2 |
+
+Fora do recorte da Prova II: hepatites, herpesvírus, influenza, tétano, sífilis e H. pylori.
+
+### Fontes das questões
+
+- Lista de revisão V ou F (06/09/2013)
+- Prova 2016.2 (teórica e prática)
+- "Terceira avaliação" e "III Prova de micro" (ano não identificado)
+- Quizzes do AVA/UFBA: 10/07/2023, 04/11/2023, 07/11/2023 e 22/11/2023
+- Prova on-line de 20 questões (2023)
+- Prova impressa ICSG14 Microbiologia V — 05/10/2022
+- Questões de fixação do resumo
+
+Questões repetidas entre as fontes foram unificadas, mantendo sempre a versão da prova original.
+
+### Recursos
+
+- Modo **Estudo** (feedback imediato) e modo **Simulado** (gabarito só no fim, com cronômetro e relatório por assunto)
+- Caderno de erros
+- Filtros por assunto, origem e tipo + busca por palavra-chave
+- Embaralhar questões e alternativas
+- Marcar dúvida, anotações por questão, folha de respostas clicável
+- Progresso salvo no navegador, com exportar/importar JSON
+- Atalhos de teclado: `1`–`5` responder · `V`/`F` · `←` `→` navegar · `M` marcar dúvida
+
+### Avisos sobre gabaritos
+
+- ⚠ **gabarito discutível** — a resposta oficial é defensável, mas há imprecisão ou divergência entre fontes
+- ✘ **gabarito corrigido** — a resposta que circulava estava errada; a correta está no comentário
+- **reconstruída** — o compilado trazia só a resposta anotada, e as alternativas foram remontadas a partir do resumo
