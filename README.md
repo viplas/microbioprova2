@@ -6,25 +6,29 @@ Banco interativo de questões de **Microbiologia — Prova II** (Medicina · UFB
 
 ## O que é
 
-Página única (`index.html`, sem dependências externas) com **279 questões** extraídas do compilado de provas
-antigas da disciplina, do resumo "Microbiologia — Prova II" e da prova de 2025.1. Funciona offline: basta abrir o arquivo.
+Página única (`index.html`, sem dependências externas) com **350 questões** extraídas do compilado de provas
+antigas da disciplina, do resumo "Microbiologia — Prova II", das provas impressas de 2022 e 2025.1 e do banco "H&M Resumos". Funciona offline: basta abrir o arquivo.
 
 ### Assuntos
 
 | Assunto | Questões |
 |---|---|
-| Fundamentos e virologia geral | 11 |
-| Staphylococcus | 41 |
-| Streptococcus e Enterococcus | 103 |
+| Fundamentos e diagnóstico | 28 |
+| Staphylococcus | 44 |
+| Streptococcus e Enterococcus | 106 |
 | Neisseria, Haemophilus e meningites | 25 |
-| Enterobactérias (+ diagnóstico laboratorial) | 33 |
+| Enterobactérias (+ diagnóstico laboratorial) | 34 |
 | BGN não fermentadores | 20 |
 | Micobactérias | 21 |
 | Arbovírus | 10 |
-| HIV e retrovírus | 13 |
-| Controle de microrganismos | 2 |
+| HIV e retrovírus | 14 |
+| Controle de microrganismos | 3 |
+| Micologia | 6 |
+| Antimicrobianos | 10 |
+| Outros assuntos das provas | 29 |
 
-Fora do recorte da Prova II: hepatites, herpesvírus, influenza, tétano, sífilis e H. pylori.
+Os três últimos assuntos caíram em prova mas estão fora do recorte do resumo da Prova II; na lista de assuntos eles ficam
+separados por uma linha divisória, depois de Controle de microrganismos.
 
 ### Fontes das questões
 
@@ -33,21 +37,23 @@ Fora do recorte da Prova II: hepatites, herpesvírus, influenza, tétano, sífil
 - "Terceira avaliação" e "III Prova de micro" (ano não identificado)
 - Quizzes do AVA/UFBA: 10/07/2023, 04/11/2023, 07/11/2023 e 22/11/2023
 - Prova on-line de 20 questões (2023)
-- Prova impressa ICSG14 Microbiologia V — 05/10/2022
+- Prova impressa ICSG14 Microbiologia V — 05/10/2022 (duas versões da folha)
 - Prova ICSG14 Microbiologia V — 2025.1 (transcrita das fotos, gabaritos conferidos na folha de respostas)
 - Questões avulsas do AVA (compilado "Questões de provas anteriores")
 - Questões de fixação do resumo
 
-Questões repetidas entre as fontes foram unificadas, mantendo sempre a versão da prova original.
+Questões repetidas entre as fontes foram unificadas, mantendo a versão com o enunciado mais completo.
 
 ### Recursos
 
 - **Tema claro e escuro**: botão ☀/☾ no cabeçalho; na primeira visita o banco segue o tema do sistema e depois guarda a sua escolha
-- **Assunto + provas**: escolha o assunto na lista lateral e marque em *Provas incluídas* de quais provas as questões devem vir; os dois filtros valem ao mesmo tempo e o número ao lado de cada prova mostra quantas questões daquele assunto ela tem
-- **Fazer uma prova inteira**: escolha uma prova no painel lateral e responda só as questões dela, na ordem original, com opção de rodar no modo simulado
+- **Sinal de repetição**: 🔁 *assunto de N provas* marca o conceito que já foi cobrado em várias provas e ⧉ *questão repetida* marca a questão que reapareceu em outra prova; depois de responder, uma caixa diz qual é o conceito e em quais provas ele caiu
+- **Assunto + provas**: o assunto fica na coluna da esquerda e vale sempre; em *De quais provas* você marca as fontes, e o número ao lado de cada prova mostra quantas questões daquele assunto ela tem
+- **Etiquetas de filtro**: tudo que estiver ligado aparece no topo da questão, cada etiqueta com um × para desligar, mais um *limpar tudo*
+- **Fazer uma prova inteira**: abre a lista de provas e responde só as questões de uma delas, na ordem original, com opção de rodar no modo simulado
 - Modo **Estudo** (feedback imediato) e modo **Simulado** (gabarito só no fim, com cronômetro e relatório por assunto)
 - Caderno de erros
-- Filtro por tipo de questão + busca por palavra-chave
+- Filtro *Mostrar* (só de prova, só de fixação, só assuntos que se repetem, só ⚠/✘, só marcadas, não respondidas) + busca por palavra-chave, ambos aplicados na hora
 - Embaralhar questões e alternativas
 - Marcar dúvida, anotações por questão, folha de respostas clicável
 - Progresso salvo no navegador, com exportar/importar JSON
