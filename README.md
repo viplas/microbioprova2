@@ -42,6 +42,7 @@ Questões repetidas entre as fontes foram unificadas, mantendo sempre a versão 
 
 ### Recursos
 
+- **Tema claro e escuro**: botão ☀/☾ no cabeçalho; na primeira visita o banco segue o tema do sistema e depois guarda a sua escolha
 - **Assunto + provas**: escolha o assunto na lista lateral e marque em *Provas incluídas* de quais provas as questões devem vir; os dois filtros valem ao mesmo tempo e o número ao lado de cada prova mostra quantas questões daquele assunto ela tem
 - **Fazer uma prova inteira**: escolha uma prova no painel lateral e responda só as questões dela, na ordem original, com opção de rodar no modo simulado
 - Modo **Estudo** (feedback imediato) e modo **Simulado** (gabarito só no fim, com cronômetro e relatório por assunto)
