@@ -6,16 +6,16 @@ Banco interativo de questões de **Microbiologia — Prova II** (Medicina · UFB
 
 ## O que é
 
-Página única (`index.html`, sem dependências externas) com **270 questões** extraídas do compilado de provas
+Página única (`index.html`, sem dependências externas) com **279 questões** extraídas do compilado de provas
 antigas da disciplina, do resumo "Microbiologia — Prova II" e da prova de 2025.1. Funciona offline: basta abrir o arquivo.
 
 ### Assuntos
 
 | Assunto | Questões |
 |---|---|
-| Fundamentos e virologia geral | 7 |
-| Staphylococcus | 38 |
-| Streptococcus e Enterococcus | 101 |
+| Fundamentos e virologia geral | 11 |
+| Staphylococcus | 41 |
+| Streptococcus e Enterococcus | 103 |
 | Neisseria, Haemophilus e meningites | 25 |
 | Enterobactérias (+ diagnóstico laboratorial) | 33 |
 | BGN não fermentadores | 20 |
@@ -35,12 +35,14 @@ Fora do recorte da Prova II: hepatites, herpesvírus, influenza, tétano, sífil
 - Prova on-line de 20 questões (2023)
 - Prova impressa ICSG14 Microbiologia V — 05/10/2022
 - Prova ICSG14 Microbiologia V — 2025.1 (transcrita das fotos, gabaritos conferidos na folha de respostas)
+- Questões avulsas do AVA (compilado "Questões de provas anteriores")
 - Questões de fixação do resumo
 
 Questões repetidas entre as fontes foram unificadas, mantendo sempre a versão da prova original.
 
 ### Recursos
 
+- **Fazer uma prova inteira**: escolha uma prova no painel lateral e responda só as questões dela, na ordem original, com opção de rodar no modo simulado
 - Modo **Estudo** (feedback imediato) e modo **Simulado** (gabarito só no fim, com cronômetro e relatório por assunto)
 - Caderno de erros
 - Filtros por assunto, origem e tipo + busca por palavra-chave
