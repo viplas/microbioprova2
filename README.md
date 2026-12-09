@@ -42,10 +42,11 @@ Questões repetidas entre as fontes foram unificadas, mantendo sempre a versão 
 
 ### Recursos
 
+- **Assunto + provas**: escolha o assunto na lista lateral e marque em *Provas incluídas* de quais provas as questões devem vir; os dois filtros valem ao mesmo tempo e o número ao lado de cada prova mostra quantas questões daquele assunto ela tem
 - **Fazer uma prova inteira**: escolha uma prova no painel lateral e responda só as questões dela, na ordem original, com opção de rodar no modo simulado
 - Modo **Estudo** (feedback imediato) e modo **Simulado** (gabarito só no fim, com cronômetro e relatório por assunto)
 - Caderno de erros
-- Filtros por assunto, origem e tipo + busca por palavra-chave
+- Filtro por tipo de questão + busca por palavra-chave
 - Embaralhar questões e alternativas
 - Marcar dúvida, anotações por questão, folha de respostas clicável
 - Progresso salvo no navegador, com exportar/importar JSON

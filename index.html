@@ -64,6 +64,19 @@ button,select{font:inherit;color:inherit}
 label.f{display:block;font-size:12px;color:var(--tx3);margin:10px 0 4px}
 select,input[type=search]{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:9px;
  padding:8px 10px;font-size:13.5px;color:var(--tx)}
+.srcbox{max-height:210px;overflow-y:auto;background:var(--bg2);border:1px solid var(--line);
+ border-radius:9px;padding:4px}
+.srcbox::-webkit-scrollbar{width:8px}
+.srcbox::-webkit-scrollbar-thumb{background:var(--card2);border-radius:8px}
+.srcbox label{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:7px;cursor:pointer;
+ font-size:13px;line-height:1.35;color:var(--tx2)}
+.srcbox label:hover{background:var(--card2);color:var(--tx)}
+.srcbox label.off{opacity:.45}
+.srcbox input{accent-color:var(--ac);width:15px;height:15px;flex:none}
+.srcbox .n{margin-left:auto;font-size:11px;color:var(--tx3);background:var(--card);border-radius:999px;padding:1px 7px;flex:none}
+.srcacts{display:flex;gap:10px;margin-top:6px}
+.lnk{background:none;border:0;color:var(--ac);font-size:12.5px;cursor:pointer;padding:0;text-decoration:underline}
+.cnt{color:var(--tx3);font-size:11.5px}
 .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--tx2);margin-top:9px;cursor:pointer}
 .chk input{accent-color:var(--ac);width:16px;height:16px}
 
@@ -190,8 +203,9 @@ kbd{background:var(--card2);border:1px solid var(--line);border-bottom-width:2px
     </div>
     <div class="card">
       <h3>Filtros</h3>
-      <label class="f" for="fSrc">Origem (todas as fontes)</label>
-      <select id="fSrc"></select>
+      <label class="f">Provas incluídas <span id="provaCount" class="cnt"></span></label>
+      <div class="srcbox" id="srcList"></div>
+      <div class="srcacts"><button class="lnk" id="srcAll">todas</button><button class="lnk" id="srcNone">nenhuma</button></div>
       <label class="f" for="fTipo">Tipo</label>
       <select id="fTipo">
         <option value="">Todas</option>
@@ -230,7 +244,7 @@ kbd{background:var(--card2);border:1px solid var(--line);border-bottom-width:2px
       Questões repetidas entre as fontes foram unificadas (ficou a versão da prova original). A prova de 2025.1 (ICSG14) foi transcrita das fotos, com os gabaritos conferidos nas marcações da folha; as questões de micoses dessa prova ficaram de fora por serem conteúdo da Prova I, e a Q.20 saiu cortada na foto.
       Enunciados marcados com <span class="tagx rec">reconstruída</span> tiveram alternativas remontadas pelo resumo porque o
       compilado só trazia a resposta anotada. Os selos ⚠ e ✘ sinalizam gabarito duvidoso ou corrigido pelo resumo.
-      <br><br>Para treinar uma prova inteira, use o painel <b>Fazer uma prova inteira</b>: ele filtra só aquela prova, põe as questões na ordem original e permite rodá-la no modo simulado. <br><br>Atalhos: <kbd>1</kbd>–<kbd>5</kbd> responder · <kbd>V</kbd>/<kbd>F</kbd> · <kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>M</kbd> marcar dúvida.
+      <br><br>Para misturar assuntos e provas, escolha o assunto na lista <b>Assuntos</b> e marque em <b>Provas incluídas</b> de quais provas as questões devem vir — os dois filtros valem ao mesmo tempo, e o número ao lado de cada prova já mostra quantas questões daquele assunto ela tem. Para treinar uma prova inteira, use o painel <b>Fazer uma prova inteira</b>: ele filtra só aquela prova, põe as questões na ordem original e permite rodá-la no modo simulado. <br><br>Atalhos: <kbd>1</kbd>–<kbd>5</kbd> responder · <kbd>V</kbd>/<kbd>F</kbd> · <kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>M</kbd> marcar dúvida.
     </div>
   </main>
  </div>
@@ -265,7 +279,7 @@ function load(){
 }
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
 
-let mode='estudo', topic='todos', sub=null, prova=null, list=[], idx=0, simSubmitted=false, t0=null, timerId=null, optOrder={};
+let mode='estudo', topic='todos', sub=null, prova=null, srcSel=new Set(), list=[], idx=0, simSubmitted=false, t0=null, timerId=null, optOrder={};
 
 /* ---------- filtros ---------- */
 const sources=[...new Set(BANK.map(q=>q.src))].sort();
@@ -292,8 +306,36 @@ function ordem(q){
   const m=(q.tag||'').match(/\d+/) || (q.id||'').match(/(\d+)(?!.*\d)/);
   return m?parseInt(m[0]):999;
 }
-const fSrc=document.getElementById('fSrc');
-fSrc.innerHTML='<option value="">Todas as origens</option>'+sources.map(s=>`<option>${esc(s)}</option>`).join('');
+// nome curto de cada fonte para a lista de caixas
+function nomeFonte(src){
+  const p=PROVAS.find(x=>x.src===src);
+  return p?p.nome:(src==='Questão de fixação do resumo'?'Fixação (do resumo)':src);
+}
+const FONTES=[...PROVAS.map(p=>p.src).filter(s=>BANK.some(q=>q.src===s)),
+              ...sources.filter(s=>!PROVAS.some(p=>p.src===s))];
+FONTES.forEach(s=>srcSel.add(s));   // começa com todas marcadas
+
+// quantas questões cada fonte traria com os filtros atuais, ignorando a seleção de fontes
+function contaFonte(src){
+  const guard=prova; prova=null;                 // a contagem ignora a prova aberta
+  const n=BANK.filter(q=>q.src===src&&passaFiltros(q,true)).length;
+  prova=guard; return n;
+}
+
+function buildSrcList(){
+  const el=document.getElementById('srcList');
+  el.innerHTML=FONTES.map(s=>{
+    const on=srcSel.has(s), c=contaFonte(s);
+    return `<label class="${c?'':'off'}"><input type="checkbox" data-s="${esc(s)}" ${on?'checked':''}>
+      <span>${esc(nomeFonte(s))}</span><span class="n">${c}</span></label>`;
+  }).join('');
+  el.querySelectorAll('input').forEach(i=>i.onchange=()=>{
+    i.checked?srcSel.add(i.dataset.s):srcSel.delete(i.dataset.s);
+    apply();
+  });
+  document.getElementById('provaCount').textContent =
+    srcSel.size===FONTES.length ? '(todas)' : `(${srcSel.size} de ${FONTES.length})`;
+}
 
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function rich(s){return esc(s).replace(/&lt;br&gt;/g,'<br>').replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');}
@@ -308,7 +350,7 @@ function buildProvas(){
   el.innerHTML=h;
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     prova=b.dataset.p||null;
-    if(prova){ topic='todos'; sub=null; fSrc.value=''; document.getElementById('fTipo').value=''; }
+    if(prova){ topic='todos'; sub=null; document.getElementById('fTipo').value=''; }
     apply();
   });
 }
@@ -331,30 +373,33 @@ function buildTopics(){
   });
 }
 
-function apply(){
-  const src=fSrc.value, tipo=document.getElementById('fTipo').value,
+// um só lugar decide se a questão passa; ignoraFonte serve para contar as fontes
+function passaFiltros(it,ignoraFonte){
+  const tipo=document.getElementById('fTipo').value,
         q=document.getElementById('fBusca').value.trim().toLowerCase();
-  list=BANK.filter(it=>{
-    if(prova&&it.src!==prova)return false;
-    if(topic!=='todos'&&it.topic!==topic)return false;
-    if(sub&&it.sub!==sub)return false;
-    if(src&&it.src!==src)return false;
-    if(tipo==='prova'&&it.origem!=='prova')return false;
-    if(tipo==='fixacao'&&it.origem!=='fixacao')return false;
-    if(tipo==='atencao'&&!(it.status==='ATENÇÃO'||it.status==='CORRIGIDA'||it.status==='SEM GABARITO'))return false;
-    if(tipo==='flag'&&!S.flag[it.id])return false;
-    if(tipo==='nao'&&S.ans[it.id]!==undefined)return false;
-    if(mode==='revisao'){const a=S.ans[it.id]; if(a===undefined||a.ok)return false;}
-    if(q){
-      const hay=(it.stem+' '+(it.opts||[]).join(' ')+' '+(it.items||[]).map(x=>x[0]).join(' ')+' '+(it.com||'')).toLowerCase();
-      if(!hay.includes(q))return false;
-    }
-    return true;
-  });
+  if(prova) { if(it.src!==prova) return false; }
+  else if(!ignoraFonte && !srcSel.has(it.src)) return false;
+  if(topic!=='todos'&&it.topic!==topic)return false;
+  if(sub&&it.sub!==sub)return false;
+  if(tipo==='prova'&&it.origem!=='prova')return false;
+  if(tipo==='fixacao'&&it.origem!=='fixacao')return false;
+  if(tipo==='atencao'&&!(it.status==='ATENÇÃO'||it.status==='CORRIGIDA'||it.status==='SEM GABARITO'))return false;
+  if(tipo==='flag'&&!S.flag[it.id])return false;
+  if(tipo==='nao'&&S.ans[it.id]!==undefined)return false;
+  if(mode==='revisao'){const a=S.ans[it.id]; if(a===undefined||a.ok)return false;}
+  if(q){
+    const hay=(it.stem+' '+(it.opts||[]).join(' ')+' '+(it.items||[]).map(x=>x[0]).join(' ')+' '+(it.com||'')).toLowerCase();
+    if(!hay.includes(q))return false;
+  }
+  return true;
+}
+
+function apply(){
+  list=BANK.filter(it=>passaFiltros(it,false));
   if(prova) list.sort((a,b)=>ordem(a)-ordem(b));
   if(document.getElementById('cbShuffle').checked) list=shuffle(list.slice());
   idx=0; simSubmitted=false;
-  buildProvas(); buildTopics(); render(); stats();
+  buildProvas(); buildTopics(); buildSrcList(); render(); stats();
 }
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
 
@@ -369,6 +414,10 @@ function order(q){
 function render(){
   const p=document.getElementById('panel');
   if(!list.length){
+    if(!prova&&!srcSel.size){
+      p.innerHTML='<div class="empty">Nenhuma prova marcada — escolha pelo menos uma em <b>Provas incluídas</b>.</div>';
+      buildSheet(); return;
+    }
     p.innerHTML=(prova?`<div class="provabar"><div><b>${esc(PROVAS.find(x=>x.src===prova)?.nome||prova)}</b></div><button class="btn sm gh" id="btnSairProva">Sair da prova</button></div>`:'')
       +`<div class="empty">${mode==='revisao'?'🎉 Nenhum erro registrado com esses filtros.':'Nenhuma questão com esses filtros.'}</div>`;
     const bx=document.getElementById('btnSairProva'); if(bx) bx.onclick=()=>{prova=null;apply();};
@@ -560,7 +609,9 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
   clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200);}
 document.getElementById('lb').onclick=e=>e.currentTarget.classList.remove('on');
 document.getElementById('btnApply').onclick=apply;
-['fSrc','fTipo'].forEach(i=>document.getElementById(i).onchange=apply);
+document.getElementById('fTipo').onchange=apply;
+document.getElementById('srcAll').onclick=()=>{FONTES.forEach(s=>srcSel.add(s));apply();};
+document.getElementById('srcNone').onclick=()=>{srcSel.clear();apply();};
 document.getElementById('fBusca').addEventListener('keydown',e=>{if(e.key==='Enter')apply();});
 document.getElementById('cbShuffle').onchange=apply;
 document.getElementById('cbShuffleOpt').onchange=()=>{optOrder={};render();};
@@ -606,7 +657,7 @@ document.addEventListener('keydown',e=>{
   }
   if(q.type==='vf'&&/^[vfVF]$/.test(e.key)) answer(e.key.toUpperCase());
 });
-buildProvas(); buildTopics(); setMode(S.mode==='simulado'?'estudo':'estudo');
+buildProvas(); buildTopics(); buildSrcList(); setMode(S.mode==='simulado'?'estudo':'estudo');
 </script>
 </body>
 </html>
